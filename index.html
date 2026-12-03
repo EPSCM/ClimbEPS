@@ -16,9 +16,11 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- html2pdf for PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- QRCode.js for Offline QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght=300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
         body {
             font-family: 'Outfit', sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -58,6 +60,10 @@
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #qrcode-container img, #qrcode-container canvas {
+            margin: 0 auto;
+            border-radius: 12px;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col pb-28 selection:bg-indigo-500 selection:text-white">
@@ -73,7 +79,7 @@
         <div class="max-w-md mx-auto px-4 py-3 flex flex-col items-center gap-2 relative z-10">
             <div class="flex items-center gap-2">
                 <h1 class="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 to-cyan-200">CLIMB EPS</h1>
-                <span class="text-xs text-indigo-400 font-bold px-2 py-0.5 bg-white/10 rounded-md">V2.0</span>
+                <span class="text-xs text-indigo-400 font-bold px-2 py-0.5 bg-white/10 rounded-md">V2.1</span>
             </div>
             
             <div class="w-full bg-red-600/95 text-white text-center py-1.5 px-3 rounded-full text-xs font-bold tracking-wide shadow-inner animate-pulse flex items-center justify-center gap-1.5 border border-red-500">
@@ -187,6 +193,37 @@
             </div>
         </section>
 
+        <!-- QR CODE MODAL OVERLAY -->
+        <section id="modal-qr" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl w-full max-w-sm p-6 space-y-4 shadow-2xl border border-slate-100 text-center">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-100 text-indigo-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-800">Bilan par QR Code</h2>
+                    </div>
+                    <button onclick="closeQRModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-500 font-medium">
+                    Scannez ce code avec l'appareil photo d'un téléphone ou d'une tablette pour afficher instantanément le bilan de la séance (sans internet requis).
+                </p>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col items-center justify-center">
+                    <div id="qrcode-container" class="p-2 bg-white rounded-xl shadow-sm"></div>
+                </div>
+
+                <div class="text-[11px] text-slate-400 font-semibold" id="qr-meta-info"></div>
+
+                <button onclick="closeQRModal()" class="ripple w-full bg-slate-900 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm">
+                    Fermer
+                </button>
+            </div>
+        </section>
+
         <!-- LIVE DASHBOARD -->
         <section class="space-y-3">
             <div class="flex items-center justify-between">
@@ -210,26 +247,36 @@
     </main>
 
     <!-- ACTION FOOTER TOOLS -->
-    <footer class="fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 py-3 shadow-2xl z-40">
-        <div class="max-w-md mx-auto px-4 flex items-center justify-between gap-3">
-            <button onclick="resetSession()" class="flex flex-col items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 py-2.5 shadow-2xl z-40">
+        <div class="max-w-md mx-auto px-3 flex items-center justify-between gap-2">
+            <!-- Reset -->
+            <button onclick="resetSession()" class="flex flex-col items-center justify-center text-slate-400 hover:text-red-500 transition-colors shrink-0">
                 <div class="p-2 bg-slate-100 rounded-xl hover:bg-red-50 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                 </div>
-                <span class="text-[10px] font-bold mt-1 uppercase tracking-wider">Reset</span>
+                <span class="text-[9px] font-bold mt-0.5 uppercase tracking-wider">Reset</span>
             </button>
 
-            <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200 text-[9px] font-bold">
+            <!-- Légende compacte -->
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-[8px] font-bold text-center">
                 <span class="px-1.5 py-0.5 bg-emerald-500 text-white rounded">2/2 OK</span>
                 <span class="px-1.5 py-0.5 bg-yellow-400 text-slate-900 rounded">P2 seul</span>
                 <span class="px-1.5 py-0.5 bg-orange-500 text-white rounded">P1 seul</span>
                 <span class="px-1.5 py-0.5 bg-red-500 text-white rounded">Échec</span>
             </div>
 
-            <button onclick="exportToPDF()" class="ripple bg-slate-900 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:bg-slate-800 transition-all">
-                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                Export PDF
-            </button>
+            <!-- Boutons Export : QR Code + PDF -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="generateQRCode()" class="ripple bg-indigo-600 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-indigo-700 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                    QR Bilan
+                </button>
+
+                <button onclick="exportToPDF()" class="ripple bg-slate-900 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-slate-800 transition-all">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    PDF
+                </button>
+            </div>
         </div>
     </footer>
 
@@ -509,13 +556,18 @@
             }
         }
 
-        async function exportToPDF() {
+        function generateQRCode() {
             if (dataset.length === 0) {
-                alert("Aucune donnée à exporter.");
+                alert("Aucune donnée saisie pour générer un QR Code.");
                 return;
             }
 
-            // Calcul des stats
+            if (typeof QRCode === "undefined") {
+                alert("⚠️ La bibliothèque QR Code n'est pas chargée. Vérifiez votre connexion internet ou le cache de votre Service Worker (sw.js).");
+                return;
+            }
+
+            const dateStr = new Date().toLocaleDateString('fr-FR');
             const stats = {
                 green: dataset.filter(i => i.finalColor === 'green').length,
                 yellow: dataset.filter(i => i.finalColor === 'yellow').length,
@@ -523,7 +575,67 @@
                 red: dataset.filter(i => i.finalColor === 'red' || i.finalColor === 'rouge').length
             };
 
-            // Création d'un conteneur HTML épuré directement au début du DOM (flux standard)
+            let qrText = `CLIMB EPS - BILAN (${dateStr})
+`;
+            qrText += `Effectif:${dataset.length} | OK:${stats.green} | P2:${stats.yellow} | P1:${stats.orange} | X:${stats.red}
+`;
+            qrText += `----------------
+`;
+
+            dataset.forEach(item => {
+                const p1Stat = item.p1.success ? 'OK' : 'X';
+                const p2Stat = item.p2 ? `${item.p2.project}-${item.p2.achieved}(${item.p2.success ? 'OK' : 'X'})` : 'Att.';
+                const bilan = item.finalColor === 'green' ? 'VERT' :
+                              item.finalColor === 'yellow' ? 'JAUNE' :
+                              item.finalColor === 'orange' ? 'ORANGE' : 'ROUGE';
+
+                qrText += `${item.name} V${item.route} ${item.color}: P1 ${item.p1.project}-${item.p1.achieved}(${p1Stat}) P2 ${p2Stat} => ${bilan}
+`;
+            });
+
+            if (qrText.length > 1800) {
+                qrText = qrText.substring(0, 1750) + "
+...(Tronque, voir PDF)";
+            }
+
+            const qrContainer = document.getElementById('qrcode-container');
+            qrContainer.innerHTML = '';
+
+            try {
+                new QRCode(qrContainer, {
+                    text: qrText,
+                    width: 240,
+                    height: 240,
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+
+                document.getElementById('qr-meta-info').innerText = `${dataset.length} élève(s) encodé(s) • Séance du ${dateStr}`;
+                document.getElementById('modal-qr').classList.remove('hidden');
+            } catch (err) {
+                console.error("Erreur génération QR :", err);
+                alert("Erreur lors de la création du QR Code : " + err.message);
+            }
+        }
+
+        function closeQRModal() {
+            document.getElementById('modal-qr').classList.add('hidden');
+        }
+
+        async function exportToPDF() {
+            if (dataset.length === 0) {
+                alert("Aucune donnée à exporter.");
+                return;
+            }
+
+            const stats = {
+                green: dataset.filter(i => i.finalColor === 'green').length,
+                yellow: dataset.filter(i => i.finalColor === 'yellow').length,
+                orange: dataset.filter(i => i.finalColor === 'orange').length,
+                red: dataset.filter(i => i.finalColor === 'red' || i.finalColor === 'rouge').length
+            };
+
             const printContainer = document.createElement('div');
             printContainer.style.padding = '20px';
             printContainer.style.background = '#ffffff';
@@ -588,7 +700,6 @@
                 </table>
             `;
 
-            // Insertion en haut du corps de page
             document.body.prepend(printContainer);
 
             const opt = {
@@ -604,7 +715,6 @@
             } catch (err) {
                 alert("Erreur PDF : " + err.message);
             } finally {
-                // Nettoyage immédiat du DOM
                 document.body.removeChild(printContainer);
             }
         }
