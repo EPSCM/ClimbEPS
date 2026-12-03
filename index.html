@@ -152,7 +152,7 @@
                 </div>
             </div>
 
-            <button onclick="submitPassage1()" class="ripple w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2 mt-2 relative z-10">
+            <button type="button" onclick="submitPassage1()" class="ripple w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2 mt-2 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                 Valider le Premier Passage
             </button>
@@ -166,7 +166,7 @@
                         <span class="flex items-center justify-center w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold">2</span>
                         <h2 class="text-lg font-bold text-slate-800">Passage 2 (P2)</h2>
                     </div>
-                    <button onclick="closeP2Modal()" class="text-slate-400 hover:text-slate-600">
+                    <button type="button" onclick="closeP2Modal()" class="text-slate-400 hover:text-slate-600">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -187,7 +187,7 @@
                     </div>
                 </div>
 
-                <button onclick="submitPassage2()" class="ripple w-full bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
+                <button type="button" onclick="submitPassage2()" class="ripple w-full bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
                     Valider le Second Passage
                 </button>
             </div>
@@ -203,7 +203,7 @@
                         </span>
                         <h2 class="text-lg font-bold text-slate-800">Bilan par QR Code</h2>
                     </div>
-                    <button onclick="closeQRModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <button type="button" onclick="closeQRModal()" class="text-slate-400 hover:text-slate-600 p-1">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -218,7 +218,7 @@
 
                 <div class="text-[11px] text-slate-400 font-semibold" id="qr-meta-info"></div>
 
-                <button onclick="closeQRModal()" class="ripple w-full bg-slate-900 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm">
+                <button type="button" onclick="closeQRModal()" class="ripple w-full bg-slate-900 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm">
                     Fermer
                 </button>
             </div>
@@ -250,7 +250,7 @@
     <footer class="fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 py-2.5 shadow-2xl z-40">
         <div class="max-w-md mx-auto px-3 flex items-center justify-between gap-2">
             <!-- Reset -->
-            <button onclick="resetSession()" class="flex flex-col items-center justify-center text-slate-400 hover:text-red-500 transition-colors shrink-0">
+            <button type="button" onclick="resetSession()" class="flex flex-col items-center justify-center text-slate-400 hover:text-red-500 transition-colors shrink-0">
                 <div class="p-2 bg-slate-100 rounded-xl hover:bg-red-50 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                 </div>
@@ -267,12 +267,12 @@
 
             <!-- Boutons Export : QR Code + PDF -->
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="generateQRCode()" class="ripple bg-indigo-600 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-indigo-700 transition-all">
+                <button type="button" onclick="generateQRCode()" class="ripple bg-indigo-600 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-indigo-700 transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                     QR Bilan
                 </button>
 
-                <button onclick="exportToPDF()" class="ripple bg-slate-900 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-slate-800 transition-all">
+                <button type="button" onclick="exportToPDF()" class="ripple bg-slate-900 text-white px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-slate-800 transition-all">
                     <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     PDF
                 </button>
@@ -311,28 +311,46 @@
         let selectedAchievedP2 = null;
         let activeP2StudentId = null;
 
-        window.addEventListener('DOMContentLoaded', () => {
+        const LEVEL_SETTERS = {
+            'p1-proj': (val) => { selectedProjectP1 = val; },
+            'p1-ach':  (val) => { selectedAchievedP1 = val; },
+            'p2-proj': (val) => { selectedProjectP2 = val; },
+            'p2-ach':  (val) => { selectedAchievedP2 = val; }
+        };
+
+        function initSelectors() {
             renderColorGrid();
-            renderLevelSelectors('project-p1-grid', 'p1-proj', (val) => selectedProjectP1 = val);
-            renderLevelSelectors('achieved-p1-grid', 'p1-ach', (val) => selectedAchievedP1 = val);
-            renderLevelSelectors('project-p2-grid', 'p2-proj', (val) => selectedProjectP2 = val);
-            renderLevelSelectors('achieved-p2-grid', 'p2-ach', (val) => selectedAchievedP2 = val);
+            renderLevelSelectors('project-p1-grid', 'p1-proj');
+            renderLevelSelectors('achieved-p1-grid', 'p1-ach');
+            renderLevelSelectors('project-p2-grid', 'p2-proj');
+            renderLevelSelectors('achieved-p2-grid', 'p2-ach');
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', () => {
+                initSelectors();
+                refreshUI();
+            });
+        } else {
+            initSelectors();
             refreshUI();
-        });
+        }
 
         function renderColorGrid() {
             const grid = document.getElementById('color-grid');
+            if (!grid) return;
             grid.innerHTML = COLORS.map(c => `
-                <button onclick="selectColor('${c.name}', this)" class="ripple h-9 rounded-xl font-bold text-xs uppercase transition-all transform active:scale-95 shadow-sm border ${c.border ? `border-${c.border}` : 'border-transparent'}" style="background-color: ${c.hex}; color: ${c.text === 'white' ? '#fff' : '#1e293b'}">
+                <button type="button" onclick="selectColor('${c.name}', this)" class="ripple h-9 rounded-xl font-bold text-xs uppercase transition-all transform active:scale-95 shadow-sm border ${c.border ? `border-${c.border}` : 'border-transparent'}" style="background-color: ${c.hex}; color: ${c.text === 'white' ? '#fff' : '#1e293b'}">
                     ${c.name}
                 </button>
             `).join('');
         }
 
-        function renderLevelSelectors(targetId, namespace, assignCallback) {
+        function renderLevelSelectors(targetId, namespace) {
             const container = document.getElementById(targetId);
+            if (!container) return;
             container.innerHTML = LEVELS.map((lvl) => `
-                <button data-ns="${namespace}" data-val="${lvl}" onclick="selectLevel(this, '${namespace}', '${lvl}', ${assignCallback})" class="snap-center shrink-0 w-12 h-12 rounded-xl bg-slate-100 font-bold text-sm text-slate-700 flex items-center justify-center border-2 border-transparent transition-all shadow-sm">
+                <button type="button" data-ns="${namespace}" data-val="${lvl}" onclick="selectLevel(this, '${namespace}', '${lvl}')" class="snap-center shrink-0 w-12 h-12 rounded-xl bg-slate-100 font-bold text-sm text-slate-700 flex items-center justify-center border-2 border-transparent transition-all shadow-sm">
                     ${lvl}
                 </button>
             `).join('');
@@ -344,14 +362,16 @@
             selectedColor = colorName;
         }
 
-        function selectLevel(element, namespace, value, assignCallback) {
+        function selectLevel(element, namespace, value) {
             document.querySelectorAll(`[data-ns="${namespace}"]`).forEach(b => {
                 b.classList.remove('bg-indigo-600', 'text-white', 'scale-95');
                 b.classList.add('bg-slate-100', 'text-slate-700');
             });
             element.classList.remove('bg-slate-100', 'text-slate-700');
             element.classList.add('bg-indigo-600', 'text-white', 'scale-95');
-            assignCallback(value);
+            if (LEVEL_SETTERS[namespace]) {
+                LEVEL_SETTERS[namespace](value);
+            }
         }
 
         function evaluatePassage(project, achieved) {
@@ -489,7 +509,7 @@
                             </div>
                             
                             ${!item.p2 ? `
-                                <button onclick="openP2Modal('${item.id}')" class="ripple bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition-all">
+                                <button type="button" onclick="openP2Modal('${item.id}')" class="ripple bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition-all">
                                     <span>P2</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 </button>
@@ -575,12 +595,9 @@
                 red: dataset.filter(i => i.finalColor === 'red' || i.finalColor === 'rouge').length
             };
 
-            let qrText = `CLIMB EPS - BILAN (${dateStr})
-`;
-            qrText += `Effectif:${dataset.length} | OK:${stats.green} | P2:${stats.yellow} | P1:${stats.orange} | X:${stats.red}
-`;
-            qrText += `----------------
-`;
+            let qrText = `CLIMB EPS - BILAN (${dateStr})\n`;
+            qrText += `Effectif:${dataset.length} | OK:${stats.green} | P2:${stats.yellow} | P1:${stats.orange} | X:${stats.red}\n`;
+            qrText += `----------------\n`;
 
             dataset.forEach(item => {
                 const p1Stat = item.p1.success ? 'OK' : 'X';
@@ -589,13 +606,11 @@
                               item.finalColor === 'yellow' ? 'JAUNE' :
                               item.finalColor === 'orange' ? 'ORANGE' : 'ROUGE';
 
-                qrText += `${item.name} V${item.route} ${item.color}: P1 ${item.p1.project}-${item.p1.achieved}(${p1Stat}) P2 ${p2Stat} => ${bilan}
-`;
+                qrText += `${item.name} V${item.route} ${item.color}: P1 ${item.p1.project}-${item.p1.achieved}(${p1Stat}) P2 ${p2Stat} => ${bilan}\n`;
             });
 
             if (qrText.length > 1800) {
-                qrText = qrText.substring(0, 1750) + "
-...(Tronque, voir PDF)";
+                qrText = qrText.substring(0, 1750) + "\n...(Tronque, voir PDF)";
             }
 
             const qrContainer = document.getElementById('qrcode-container');

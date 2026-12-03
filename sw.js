@@ -1,4 +1,4 @@
-const CACHE_NAME = 'climbeps-v2-1';
+const CACHE_NAME = 'climbeps-v2-3';
 const ASSETS = [
   './',
   './index.html',
